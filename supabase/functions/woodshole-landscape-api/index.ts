@@ -3,7 +3,8 @@
 // "anon" so Row Level Security applies (insert-only for the public). The service-role key is not used.
 //
 // EMAIL: if the function secrets RESEND_API_KEY and NOTIFY_TO (and optionally NOTIFY_FROM) are set, each
-// submission is also emailed through Resend (https://resend.com). If they are not set, nothing is emailed from
+// submission is also emailed through Resend (https://resend.com). NOTIFY_TO is where leads go; the placeholder
+// planned address is leads@healthandwellnessmaps.com (a catch-all lead inbox the owner will create later). If they are not set, nothing is emailed from
 // here and the response says emailed:false, so the website falls back to its FormSubmit.co copy (see config.js).
 import postgres from "npm:postgres@3.4.5";
 
@@ -41,7 +42,7 @@ const req_ = (v: unknown, max: number, label: string) => {
   return s;
 };
 const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const SERVICES = ["design", "installation", "maintenance", "hardscapes", "native_plantings", "mahonia", "not_sure"];
+const SERVICES = ["design", "installation", "maintenance", "hardscapes", "native_plantings", "not_sure"];
 
 async function clientHash(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";

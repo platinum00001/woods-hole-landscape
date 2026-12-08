@@ -1,7 +1,7 @@
 import sys
 from playwright.sync_api import sync_playwright
 base=sys.argv[1]; out=sys.argv[2]
-pages=['index.html','services.html','mahonia.html','plant-guide.html','gallery.html','about.html','contact.html','privacy.html','terms.html','404.html']
+pages=['index.html','services.html','plant-guide.html','gallery.html','service-area.html','about.html','contact.html','privacy.html','terms.html','404.html']
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for name,vp,mob in (('desktop',{'width':1366,'height':900},False),('mobile',{'width':390,'height':844},True)):
